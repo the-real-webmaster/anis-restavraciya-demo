@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://the-real-webmaster.github.io/anis-restavraciya-demo/sitemap.xml
