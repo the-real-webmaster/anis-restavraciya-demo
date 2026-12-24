@@ -637,3 +637,34 @@ h1,h2{overflow-wrap:break-word;hyphens:auto}
 }
 h1,h2{hyphens:manual}
 @media (max-width:767px){.works__cap{flex-direction:column;gap:2px}.wfig figcaption{flex-direction:column;gap:2px}}
+
+/* ссылки на документы */
+.consent a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.consent a:hover{color:var(--brick)}
+.ftr__docs{display:flex;flex-wrap:wrap;gap:6px 22px}
+
+/* страницы документов */
+.doc__head{padding-bottom:clamp(28px,3vw,44px)}
+.doc__head h1{font-size:clamp(36px,4.6vw,72px);line-height:1;max-width:15em;text-wrap:balance}
+.doc{max-width:46em;padding:clamp(28px,3vw,44px) 0 clamp(64px,7vw,110px);border-top:1px solid var(--line-2);color:var(--ink-2)}
+.doc section+section{margin-top:clamp(32px,3.4vw,48px)}
+.doc h2{font-variant-numeric:lining-nums;font-size:clamp(25px,2.2vw,32px);line-height:1.12;margin-bottom:14px}
+.doc p+p,.doc p+ul,.doc ul+p{margin-top:12px}
+.doc a{color:var(--brick);text-decoration:none;border-bottom:1px solid rgba(140,58,43,.35);overflow-wrap:anywhere}
+.doc a[href^="tel:"]{white-space:nowrap}
+.doc a:hover{border-color:var(--brick)}
+.doc__list li{position:relative;padding-left:20px}
+.doc__list li+li{margin-top:7px}
+.doc__list li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--brick)}
+.doc .doc__date{margin-top:clamp(32px,3.4vw,48px);padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+
+/* уведомление о cookie */
+.ck{position:fixed;left:24px;bottom:24px;z-index:46;display:flex;align-items:center;gap:22px;width:min(560px,calc(100vw - 48px));padding:16px 18px 16px 22px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);box-shadow:0 24px 60px -28px rgba(28,25,21,.55);font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.ck[hidden]{display:none}
+.ck a{color:var(--brick);text-underline-offset:2px}
+.ck .btn{flex:none}
+@media (max-width:767px){
+  .ck{left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));width:auto;gap:14px;padding:12px 12px 12px 16px;font-size:13.5px;line-height:1.45}
+  .ck .btn{padding:0 16px}
+}
+@media print{.ck{display:none}}

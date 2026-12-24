@@ -131,4 +131,12 @@
       cards.forEach(function(c){ c.hidden = g!=='all' && c.getAttribute('data-g')!==g; });
     }); });
   }
+
+  /* уведомление о cookie */
+  var ck=$('#ck');
+  if(ck){
+    var seen=false; try{ seen=localStorage.getItem('anis-cookie')==='1'; }catch(e){}
+    ck.hidden=seen;
+    $('#ckOk').addEventListener('click',function(){ ck.hidden=true; try{ localStorage.setItem('anis-cookie','1'); }catch(e){} });
+  }
 })();
