@@ -137,6 +137,14 @@
   if(ck){
     var seen=false; try{ seen=localStorage.getItem('anis-cookie')==='1'; }catch(e){}
     ck.hidden=seen;
-    $('#ckOk').addEventListener('click',function(){ ck.hidden=true; try{ localStorage.setItem('anis-cookie','1'); }catch(e){} });
+    /* пока плашка видна, под подвалом есть место, чтобы она не закрывала ссылки */
+    var ftr=$('.ftr'), room=function(){
+      ftr.style.paddingBottom='';
+      if(ck.hidden) return;
+      var r=ck.getBoundingClientRect(), bar=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
+      ftr.style.paddingBottom=Math.max(parseFloat(getComputedStyle(ftr).paddingBottom)||0, Math.ceil(innerHeight-r.top-bar+16))+'px';
+    };
+    room(); addEventListener('resize',room);
+    $('#ckOk').addEventListener('click',function(){ ck.hidden=true; room(); try{ localStorage.setItem('anis-cookie','1'); }catch(e){} });
   }
 })();
